@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GameVerse</title>
+  <meta name="description" content="GameVerse — your videogame hub." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --card: #121826;
+      --text: #e5e7eb;
+      --muted: #9aa4b2;
+      --primary: #22d3ee;
+      --accent: #7c3aed;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+    h1,h2,h3 { font-family: 'Press Start 2P', cursive; }
+    .nav { display:flex; justify-content:space-between; padding:1rem; background:#121826; }
+    .nav a { color:var(--text); text-decoration:none; margin:0 0.5rem; }
+    .hero { text-align:center; padding:3rem 1rem; }
+    .section { max-width:800px; margin:2rem auto; padding:1rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+    .card { background:var(--card); padding:1rem; border-radius:8px; }
+    form { display:grid; gap:1rem; }
+    input,textarea { padding:0.5rem; border-radius:6px; border:1px solid #333; background:#0f1624; color:var(--text); }
+    button { background:var(--primary); border:none; padding:0.6rem; border-radius:6px; font-weight:bold; cursor:pointer; }
+    button:hover { filter:brightness(1.1); }
+    footer { text-align:center; padding:1rem; background:#121826; color:var(--muted); margin-top:2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#">GameVerse</a>
+      <div>
+        <a href="#home">Home</a>
+        <a href="#features">Games</a>
+        <a href="#about">Community</a>
+        <a href="#contact">Join Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1>Level Up Your World</h1>
+      <p>Discover new releases, classic favorites, and connect with gamers everywhere.</p>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Featured Games</h2>
+      <div class="grid">
+        <div class="card"><h3>Action & Adventure</h3><p>Epic quests and battles.</p></div>
+        <div class="card"><h3>Multiplayer</h3><p>Team up or face off with friends.</p></div>
+        <div class="card"><h3>Indie Gems</h3><p>Creative titles from small studios.</p></div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>Community</h2>
+      <p>GameVerse is more than a site — it’s a guild of players, creators, and fans.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Join Us</h2>
+      <!-- Netlify Form -->
+      <form name="community" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="community" />
+        <label>
+          Gamer Tag:
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email:
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Favorite Game:
+          <textarea name="favoriteGame" rows="4"></textarea>
+        </label>
+        <button type="submit">Join the Guild</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> GameVerse — Play. Connect. Repeat.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
